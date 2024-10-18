@@ -32,6 +32,8 @@ IFT-6758B-Milestone-1-main/
 ├── requirements.txt            # Python dependencies
 ├── setup.py                    # Installation setup script
 ├── environment.yml             # Conda environment configuration
+
+
 │
 ├── figures/                    # Generated figures and outputs
 │   ├── Advanced_Visualization.png
@@ -53,6 +55,7 @@ IFT-6758B-Milestone-1-main/
 │   ├── excess_shot_rate_heatmap2018.html
 │   ├── excess_shot_rate_heatmap2019.html
 │   └── excess_shot_rate_heatmap2020 (1).html
+
 
 
 │
