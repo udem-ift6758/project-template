@@ -47,6 +47,14 @@ IFT-6758B-Milestone-1-main/
 │   ├── Shot_on_goal_probability.png
 │   ├── nhl_rink.png            # Ice rink image for plotting events
 │   └── raw_Downloaded_Data_-_Json_Files_in_Drive.pdf
+├── heatmaps/                   # Heatmap visualizations by season
+│   ├── excess_shot_rate_heatmap2016.html
+│   ├── excess_shot_rate_heatmap2017.html
+│   ├── excess_shot_rate_heatmap2018.html
+│   ├── excess_shot_rate_heatmap2019.html
+│   └── excess_shot_rate_heatmap2020 (1).html
+
+
 │
 ├── ift6758/                    # Main code modules
 │   ├── data/
@@ -69,6 +77,7 @@ IFT-6758B-Milestone-1-main/
 │   ├── 2_Data_Acquisition_Method_2.ipynb
 │   ├── 2_Interactive_Debugging_NHL_Data.ipynb
 │   ├── 5_Advanced_Visualization_.zip
+│   ├── 5_Advanced_Visualization_ Extended.zip
 │   ├── Exploring_the_Json_Files(_Additional_EDA).ipynb
 │   ├── Simple__visualizations.ipynb
 │   └── Tidy_Data.ipynb
