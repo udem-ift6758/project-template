@@ -172,21 +172,24 @@ Generate visualizations using `simple__visualization_.py` and `5_advanced_visual
 
 ---
 
+
 ## **Figure Overview**
 
 | **Figure Name** | **Description** |
 |----------------|-----------------|
-| **Advanced_Visualization.png** | KDE-based shot map for a team. |
+| **Advanced_Visualization.png** | Advanced KDE-based visualization of shot distributions for a team. |
 | **Comparison_of_Shot_Types_with_Goals_Overlay_(Season_2016-2017).png** | Comparison of shot types with goals overlay for the 2016-17 season. |
-| **Comparison_of_Shot_Types_with_Goals_Overlay_for_overall_data.png** | Comparison of shot types across all seasons. |
-| **Goal_Percentage_by_Distance_Range_and_Shot_Type_(2018-19_Season).png** | Goal percentage by distance and shot type for 2018-19. |
-| **Goal-to-Shot_Ratio_for_All_Shot_Types_in_overall_data.png** | Goal-to-shot ratio showing dangerous shot types. |
-| **Interactive_Debugging_Output.png** | Screenshot of the interactive tool output. |
-| **Shot_Distance_vs_Goal_Probability.png** | Relationship between shot distance and goal probability. |
-| **Shot_Distance_Distribution_by_Goal_Outcome.png** | Distribution of shot distances by goal outcome. |
-| **Shot_on_goal_probability.png** | Probability of shots leading to goals. |
-| **nhl_rink.png** | Ice rink image used for plotting events. |
-| **raw_Downloaded_Data_-_Json_Files_in_Drive.pdf** | Report on raw data downloaded from the NHL API. |
+| **Comparison_of_Shot_Types_with_Goals_Overlay_for_overall_data.png** | Overview comparing shot types across all seasons. |
+| **Goal_Percentage_by_Distance_Range_and_Shot_Type_(2018-19_Season).png** | Visual of goal percentages by distance range and shot type for the 2018-19 season. |
+| **Goal_Percentage_by_Distance_Range_and_Shot_Type_(2018-19).png** | Similar breakdown of goal percentages for the 2018-19 season (alternate version). |
+| **Goal-to-Shot_Ratio_for_All_Shot_Types_in_overall_data.png** | Goal-to-shot ratio visualizing dangerous shot types for overall data. |
+| **Interactive_Debugging_Output.png** | Screenshot showing interactive debugging tool output. |
+| **Interactive_debugging.png** | Another view of the interactive debugging interface. |
+| **Shot_Distance_vs_Goal_Probability.png** | Plot showing how shot distance affects goal probability. |
+| **Shot_Distance_Distribution_by_Goal_Outcome.png** | Distribution of shot distances based on whether a goal was scored. |
+| **Shot_on_goal_probability.png** | Probability plot of shots resulting in goals. |
+| **nhl_rink.png** | Ice rink layout used for plotting event locations on the ice. |
+| **raw_Downloaded_Data_-_Json_Files_in_Drive.pdf** | Documentation of raw NHL data downloaded in JSON format. |
 
 ---
 
