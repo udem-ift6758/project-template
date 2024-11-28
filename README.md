@@ -1,101 +1,228 @@
-# IFT6758 Repo Template
-
-This template provides you with a skeleton of a Python package that can be installed into your local machine.
-This allows you access your code from anywhere on your system if you've activated the environment the package was installed to.
-You are encouraged to leverage this package as a skeleton and add all of your reusable code, functions, etc. into relevant modules.
-This makes collaboration much easier as the package could be seen as a "single source of truth" to pull data, create visualizations, etc. rather than relying on a jumble of notebooks.
-You can still run into trouble if branches are not frequently merged as work progresses, so try to not let your branches diverge too much!
-
-Also included in this repo is an image of the NHL ice rink that you can use in your plots.
-It has the correct location of lines, faceoff dots, and length/width ratio as the real NHL rink.
-Note that the rink is 200 feet long and 85 feet wide, with the goal line 11 feet from the nearest edge of the rink, and the blue line 75 feet from the nearest edge of the rink.
-
-<p align="center">
-<img src="./figures/nhl_rink.png" alt="NHL Rink is 200ft x 85ft." width="400"/>
-<p>
-
-The image can be found in [`./figures/nhl_rink.png`](./figures/nhl_rink.png).
-
-## Installation
-
-To install this package, first setup your Python environment by following the instructions in the [Environment](#environments) section.
-Once you've setup your environment, you can install this package by running the following command from the root directory of your repository. 
-
-    pip install -e .
-
-You should see something similar to the following output:
-
-    > pip install -e .
-    Obtaining file:///home/USER/project-template
-    Installing collected packages: ift6758
-    Running setup.py develop for ift6758
-    Successfully installed ift6758-0.1.0
 
 
-## Environments
+# **IFT 6758 Project: Milestone 1**
 
-The first thing you should setup is your isolated Python environment.
-You can manage your environments through either Conda or pip.
-Both ways are valid, just make sure you understand the method you choose for your system.
-It's best if everyone on your team agrees on the same method, or you will have to maintain both environment files!
-Instructions are provided for both methods.
+## **Team Members**
+| Name                    | Email                                    |
+|-------------------------|------------------------------------------|
+| Kiruthika Subramani     | [kiruthika.subramani@umontreal.ca](mailto:kiruthika.subramani@umontreal.ca) |
+| Tikshan Kumar Soobanah  | [tikshan.kumar.soobanah@umontreal.ca](mailto:tikshan.kumar.soobanah@umontreal.ca) |
+| Yizhan Li               | [yizhan.li@umontreal.ca](mailto:yizhan.li@umontreal.ca) |
 
-**Note**: If you are having trouble rendering interactive plotly figures and you're using the pip + virtualenv method, try using Conda instead.
+---
 
-### Conda 
+## **Project Overview**
+This project focuses on **analyzing NHL hockey data** using the NHL stats API. The primary tasks include:
+1. **Data acquisition and caching** for regular season and playoff games.
+2. **Processing raw event data** into tidy dataframes.
+3. **Exploratory visualizations** to gain insights into player and team performance.
+4. **Building interactive tools** to explore and debug play-by-play data.
+5. **Creating advanced shot maps** for deeper analysis.
+6. **Presenting results in a blog post** with static and interactive visualizations.
 
-Conda uses the provided `environment.yml` file.
-You can ignore `requirements.txt` if you choose this method.
-Make sure you have [Miniconda](https://docs.conda.io/en/latest/miniconda.html) or [Anaconda](https://www.anaconda.com/products/individual) installed on your system.
-Once installed, open up your terminal (or Anaconda prompt if you're on Windows).
-Install the environment from the specified environment file:
+---
 
-    conda env create --file environment.yml
-    conda activate ift6758-conda-env
+## **Project Structure**
 
-After you install, register the environment so jupyter can see it:
+```
+IFT-6758B-Milestone-1-main/
+│
+├── README.md                   # Project documentation
+├── .gitignore                  # Git ignore rules
+├── requirements.txt            # Python dependencies
+├── setup.py                    # Installation setup script
+├── environment.yml             # Conda environment configuration
 
-    python -m ipykernel install --user --name=ift6758-conda-env
 
-You should now be able to launch jupyter and see your conda environment:
+│
+├── figures/                    # Generated figures and outputs
+│   ├── Advanced_Visualization.png
+│   ├── Comparison_of_Shot_Types_with_Goals_Overlay_(Season_2016-2017).png
+│   ├── Comparison_of_Shot_Types_with_Goals_Overlay_for_overall_data.png
+│   ├── Goal_Percentage_by_Distance_Range_and_Shot_Type_(2018-19_Season).png
+│   ├── Goal_Percentage_by_Distance_Range_and_Shot_Type_(2018-19).png
+│   ├── Goal-to-Shot_Ratio_for_All_Shot_Types_in_overall_data.png
+│   ├── Interactive_Debugging_Output.png
+│   ├── Interactive_debugging.png
+│   ├── Shot_Distance_vs_Goal_Probability.png
+│   ├── Shot_Distance_Distribution_by_Goal_Outcome.png
+│   ├── Shot_on_goal_probability.png
+│   ├── nhl_rink.png            # Ice rink image for plotting events
+│   └── raw_Downloaded_Data_-_Json_Files_in_Drive.pdf
+├── heatmaps/                   # Heatmap visualizations by season
+│   ├── excess_shot_rate_heatmap2016.html
+│   ├── excess_shot_rate_heatmap2017.html
+│   ├── excess_shot_rate_heatmap2018.html
+│   ├── excess_shot_rate_heatmap2019.html
+│   └── excess_shot_rate_heatmap2020 (1).html
 
-    jupyter-lab
 
-If you make updates to your conda `environment.yml`, you can use the update command to update your existing environment rather than creating a new one:
 
-    conda env update --file environment.yml    
+│
+├── ift6758/                    # Main code modules
+│   ├── data/
+│   │   ├── 1_data_acquisition.py
+│   │   ├── 2_data_acquisition_method_2.py
+│   │   ├── Final_Dataframe.zip
+│   │   └── Sample_Json_Downloaded.json
+│   │
+│   ├── features/
+│   │   ├── 2_interactive_debugging_nhl_data.py
+│   │   ├── exploring_the_json_files(_additional_eda).py
+│   │   └── tidy_data.py
+│   │
+│   └── visualizations/
+│       ├── 5_advanced_visualization.py
+│       └── simple__visualization_.py
+│
+├── notebooks/                 # Jupyter Notebooks
+│   ├── 1_Data_Acquisition.ipynb
+│   ├── 2_Data_Acquisition_Method_2.ipynb
+│   ├── 2_Interactive_Debugging_NHL_Data.ipynb
+│   ├── 5_Advanced_Visualization_.zip
+│   ├── 5_Advanced_Visualization_ Extended.zip
+│   ├── Exploring_the_Json_Files(_Additional_EDA).ipynb
+│   ├── Simple__visualizations.ipynb
+│   └── Tidy_Data.ipynb
+```
 
-You can create a new environment file using the `create` command:
+---
 
-    conda env export > environment.yml
+## **Setup and Installation**
 
-### Pip + Virtualenv
+### **1. Clone the Repository**
+```bash
+git clone <your-repo-url>
+cd IFT-6758B-Milestone-1-main
+```
 
-An alternative to Conda is to use pip and virtualenv to manage your environments.
-This may play less nicely with Windows, but works fine on Unix devices.
-This method makes use of the `requirements.txt` file; you can disregard the `environment.yml` file if you choose this method.
+### **2. Set up the Environment**
+Install dependencies using either **pip** or **Conda**.
 
-Ensure you have installed the [virtualenv tool](https://virtualenv.pypa.io/en/latest/installation.html) on your system.
-Once installed, create a new virtual environment:
-
-    vitualenv ~/ift6758-venv
-    source ~/ift6758-venv/bin/activate
-
-Install the packages from a requirements.txt file:
-
+- **Using pip**:
+    ```bash
     pip install -r requirements.txt
+    ```
 
-As before, register the environment so jupyter can see it:
+- **Using Conda**:
+    ```bash
+    conda env create -f environment.yml
+    conda activate nhl-data-project
+    ```
 
-    python -m ipykernel install --user --name=ift6758-venv
+---
 
-You should now be able to launch jupyter and see your conda environment:
+## **How to Run the Code**
 
-    jupyter-lab
+### **1. Data Acquisition**
+Use **`1_data_acquisition.py`** to download and cache game data.
 
-If you want to create a new `requirements.txt` file, you can use `pip freeze`:
+```python
+from ift6758.data import data_acquisition
 
-    pip freeze > requirements.txt
+# Download data for a game
+data = data_acquisition.download_game_data(game_id="2022030411")
+```
+
+---
+
+### **2. Interactive Debugging Tool**
+Launch the **interactive tool** from `2_interactive_debugging_nhl_data.py`.
+
+```python
+from ift6758.features import interactive_debugging
+
+# Launch the interactive tool
+interactive_debugging.launch_tool(season="2019", game_type="regular")
+```
+
+---
+
+### **3. Tidy Data Creation**
+Convert raw events into a **Pandas DataFrame** using `tidy_data.py`.
+
+```python
+from ift6758.features import tidy_data
+
+# Create a tidy DataFrame for shots and goals
+df = tidy_data.process_events(["shots", "goals"])
+print(df.head())
+```
+
+---
+
+### **4. Visualizations**
+Generate visualizations using `simple__visualization_.py` and `5_advanced_visualization.py`.
+
+- **Simple Visualizations**:
+    ```python
+    from ift6758.visualizations import simple_visualization
+
+    # Plot shot types with goals overlay
+    simple_visualization.plot_shot_types_with_goals()
+    ```
+
+- **Advanced Visualizations**:
+    ```python
+    from ift6758.visualizations import advanced_visualization
+
+    # Create an advanced shot map
+    advanced_visualization.plot_shot_map(team="Colorado Avalanche", season="2016-17")
+    ```
+
+---
 
 
+## **Figure Overview**
+
+| **Figure Name** | **Description** |
+|----------------|-----------------|
+| **Advanced_Visualization.png** | Advanced KDE-based visualization of shot distributions for a team. |
+| **Comparison_of_Shot_Types_with_Goals_Overlay_(Season_2016-2017).png** | Comparison of shot types with goals overlay for the 2016-17 season. |
+| **Comparison_of_Shot_Types_with_Goals_Overlay_for_overall_data.png** | Overview comparing shot types across all seasons. |
+| **Goal_Percentage_by_Distance_Range_and_Shot_Type_(2018-19_Season).png** | Visual of goal percentages by distance range and shot type for the 2018-19 season. |
+| **Goal_Percentage_by_Distance_Range_and_Shot_Type_(2018-19).png** | Similar breakdown of goal percentages for the 2018-19 season (alternate version). |
+| **Goal-to-Shot_Ratio_for_All_Shot_Types_in_overall_data.png** | Goal-to-shot ratio visualizing dangerous shot types for overall data. |
+| **Interactive_Debugging_Output.png** | Screenshot showing interactive debugging tool output. |
+| **Interactive_debugging.png** | Another view of the interactive debugging interface. |
+| **Shot_Distance_vs_Goal_Probability.png** | Plot showing how shot distance affects goal probability. |
+| **Shot_Distance_Distribution_by_Goal_Outcome.png** | Distribution of shot distances based on whether a goal was scored. |
+| **Shot_on_goal_probability.png** | Probability plot of shots resulting in goals. |
+| **nhl_rink.png** | Ice rink layout used for plotting event locations on the ice. |
+| **raw_Downloaded_Data_-_Json_Files_in_Drive.pdf** | Documentation of raw NHL data downloaded in JSON format. |
+
+---
+
+## **Running Notebooks on Google Colab**
+All notebooks are compatible with **Google Colab**. Open any notebook by:
+
+1. Upload the notebook to [Google Colab](https://colab.research.google.com/).
+2. Install the required dependencies in Colab by running:
+   ```bash
+   !pip install -r requirements.txt
+   ```
+
+**Notebooks Available**:
+- **1_Data_Acquisition.ipynb**: Data download and caching logic.
+- **2_Data_Acquisition_Method_2.ipynb**: Alternative data retrieval.
+- **2_Interactive_Debugging_NHL_Data.ipynb**: Interactive debugging tool.
+- **Exploring_the_Json_Files(_Additional_EDA).ipynb**: Exploratory Data Analysis.
+- **Simple__visualizations.ipynb**: Generate basic visualizations.
+- **Tidy_Data.ipynb**: Data cleaning and tidying logic.
+
+---
+
+## **Acknowledgments**
+- NHL stats API for providing the data.
+- Inspired by HockeyViz for visualization techniques.
+- Special thanks to the IFT 6758 course team for their guidance.
+
+---
+
+## **Contact Information**
+| Name                    | Email                                    |
+|-------------------------|------------------------------------------|
+| Kiruthika Subramani     | [kiruthika.subramani@umontreal.ca](mailto:kiruthika.subramani@umontreal.ca) |
+| Tikshan Kumar Soobanah  | [tikshan.kumar.soobanah@umontreal.ca](mailto:tikshan.kumar.soobanah@umontreal.ca) |
+| Yizhan Li               | [yizhan.li@umontreal.ca](mailto:yizhan.li@umontreal.ca) |
 
