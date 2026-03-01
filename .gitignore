@@ -1,9 +1,15 @@
+# Mac
+.DS_Store
+
 # Data
 *.npy
 *.npz
 *.tar.gz
 *.pkl
 *.json
+*.csv
+*.zip
+figures/advanced_visualizations/*
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
@@ -134,3 +140,8 @@ dmypy.json
 
 # Pyre type checker
 .pyre/
+
+# data files
+/ift6758/data/nhl/raw/
+/ift6758/data/nhl/csv/
+/ift6758/data/nhl/csv/*_events.csv
